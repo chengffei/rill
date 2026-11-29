@@ -71,3 +71,7 @@ scripts/make-release.sh         # dmg, zip and checksums in dist/
 ## License
 
 Rill is licensed under the [GPL-3.0](LICENSE). Contributions require agreeing to the [CLA](CLA.md), which a bot asks for on your first pull request.
+
+---
+
+<sub>Made by Felix Atelier</sub>

@@ -59,5 +59,5 @@
  "Does Rill send any data?": "¿Rill envía datos?",
  "No. History stays on your Mac for 30 days. Rill goes online only when you choose Check for Updates.": "No. El historial se queda en tu Mac durante 30 días. Rill solo se conecta a internet cuando eliges Buscar actualizaciones.",
  "Rill is open source under the GPL-3.0, in eight languages": "Rill es de código abierto bajo GPL-3.0, en ocho idiomas",
- "Made by <a href=\"https://github.com/chengffei\">Felix</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "Creado por <a href=\"https://github.com/chengffei\">Felix</a> · Versión {{VERSION}} · Última actualización: <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>"
+ "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "Creado por <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Versión {{VERSION}} · Última actualización: <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>"
 }

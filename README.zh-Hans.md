@@ -71,3 +71,7 @@ scripts/make-release.sh         # dmg, zip and checksums in dist/
 ## 许可证
 
 Rill 采用 [GPL-3.0](LICENSE) 许可证。贡献代码需要同意 [CLA](CLA.md)，你第一次提交 pull request 时会有机器人请你确认。
+
+---
+
+<sub>Made by Felix Atelier</sub>

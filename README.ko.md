@@ -71,3 +71,7 @@ scripts/make-release.sh         # dmg, zip and checksums in dist/
 ## 라이선스
 
 Rill은 [GPL-3.0](LICENSE) 라이선스를 따릅니다. 기여하려면 [CLA](CLA.md)에 동의해야 하며, 첫 pull request에서 봇이 동의를 요청합니다.
+
+---
+
+<sub>Made by Felix Atelier</sub>
