@@ -7,6 +7,7 @@ import SwiftUI
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = PowerModel()
+    private let star = StarPromptModel()
     private var statusItem: NSStatusItem!
     private let popover = NSPopover()
     private var dashboard: NSWindow?
@@ -50,6 +51,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             dashboard = w
         }
         model.dashboardVisible = true
+        star.dashboardOpened()
         showInDock(true)
         NSApp.activate(ignoringOtherApps: true)
         dashboard?.makeKeyAndOrderFront(nil)
@@ -104,7 +106,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         appearanceObservation = NSApp.observe(\.effectiveAppearance) { [weak self] _, _ in
             Task { @MainActor in self?.syncPopoverAppearance() }
         }
-        let hosting = NSHostingController(rootView: PopoverView(model: model, onOpenDashboard: { [weak self] in
+        star.onChange = { [weak self] in self?.fitPopover() }
+        // Debug: RILL_STAR_PROMPT=1 shows the one-time star line in the panel
+        // without counting days or storing anything.
+        if ProcessInfo.processInfo.environment["RILL_STAR_PROMPT"] != nil { star.preview() }
+        let hosting = NSHostingController(rootView: PopoverView(model: model, star: star, onOpenDashboard: { [weak self] in
             self?.popover.performClose(nil)
             self?.openDashboard()
         }))
@@ -190,8 +196,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // quits. The main window is captured with screencapture -l instead.
         if let path = ProcessInfo.processInfo.environment["RILL_SNAPSHOT"] {
             model.popoverVisible = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 7) { [model] in
-                let content = PopoverView(model: model, onOpenDashboard: {})
+            DispatchQueue.main.asyncAfter(deadline: .now() + 7) { [model, star] in
+                let content = PopoverView(model: model, star: star, onOpenDashboard: {})
                 let renderer = ImageRenderer(content: content.environment(\.colorScheme, .light))
                 renderer.scale = 2
                 if let cg = renderer.cgImage {
@@ -261,6 +267,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             // Publishing (in popoverVisible) and measuring happen before the
             // panel shows; sizeThatFits evaluates the pending update itself.
             model.popoverVisible = true
+            star.panelWillOpen()
             fitPopover(force: true)
             if Self.debug { print("popover content size \(popover.contentSize)"); fflush(stdout) }
             popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minY)
@@ -292,6 +299,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let issue = NSMenuItem(title: L("报告问题…", "Report an Issue…"), action: #selector(reportIssue(_:)), keyEquivalent: "")
         issue.target = self
         menu.addItem(issue)
+        let starItem = NSMenuItem(title: L("在 GitHub 上给 Rill 点 Star…", "Star Rill on GitHub…"), action: #selector(starOnGitHub(_:)), keyEquivalent: "")
+        starItem.target = self
+        menu.addItem(starItem)
         menu.addItem(.separator())
         menu.addItem(NSMenuItem(title: L("退出 Rill", "Quit Rill"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
         statusItem.menu = menu
@@ -323,6 +333,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc func checkForUpdates(_ sender: Any?) { Updates.check() }
     @objc func reportIssue(_ sender: Any?) { Updates.reportIssue() }
     @objc func openRepoPage(_ sender: Any?) { NSWorkspace.shared.open(Release.repoPage) }
+    @objc func starOnGitHub(_ sender: Any?) { star.star() }
 
     /// The row selected on the Apps page, when that page is showing.
     private var selectedApp: AppUsage? {

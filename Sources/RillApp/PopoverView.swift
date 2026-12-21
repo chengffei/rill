@@ -16,6 +16,7 @@ enum Palette {
 
 struct PopoverView: View {
     let model: PowerModel
+    let star: StarPromptModel
     var onOpenDashboard: () -> Void
     @ObservedObject private var settings = AppSettings.shared
     @Environment(\.colorScheme) private var scheme
@@ -41,6 +42,7 @@ struct PopoverView: View {
                 }
                 .buttonStyle(.glass)
                 .controlSize(.large)
+                if star.visible { StarPromptRow(model: star) }
             } else {
                 Text(L("这台 Mac 没有读到电池", "No battery found on this Mac"))
                     .foregroundStyle(Palette.secondary)

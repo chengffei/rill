@@ -58,6 +58,7 @@ enum MainMenu {
         let help = submenu(main, L("帮助", "Help"))
         help.addItem(item(L("报告问题…", "Report an Issue…"), #selector(AppDelegate.reportIssue(_:)), target: target))
         help.addItem(item(L("Rill 的 GitHub 主页", "Rill on GitHub"), #selector(AppDelegate.openRepoPage(_:)), target: target))
+        help.addItem(item(L("在 GitHub 上给 Rill 点 Star…", "Star Rill on GitHub…"), #selector(AppDelegate.starOnGitHub(_:)), target: target))
         NSApp.helpMenu = help
 
         return main

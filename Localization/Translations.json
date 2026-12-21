@@ -519,6 +519,14 @@
   "ko": "Mac 에너지 사용량",
   "zh-Hant": "Mac 用電量"
  },
+ "Enjoying Rill?": {
+  "de": "Gefällt dir Rill?",
+  "es": "¿Te gusta Rill?",
+  "fr": "Rill vous plaît ?",
+  "ja": "Rill はいかがですか？",
+  "ko": "Rill이 마음에 드시나요?",
+  "zh-Hant": "喜歡 Rill 嗎？"
+ },
  "Enter Full Screen": {
   "de": "Vollbildmodus aktivieren",
   "es": "Entrar en pantalla completa",
@@ -838,6 +846,14 @@
   "ja": "バッテリーが見つかりません",
   "ko": "배터리를 찾을 수 없음",
   "zh-Hant": "找不到電池"
+ },
+ "No Thanks": {
+  "de": "Nein danke",
+  "es": "No, gracias",
+  "fr": "Non merci",
+  "ja": "今はしない",
+  "ko": "괜찮습니다",
+  "zh-Hant": "不了"
  },
  "No apps using significant energy": {
   "de": "Keine Apps mit hohem Energieverbrauch",
@@ -1206,6 +1222,22 @@
   "ja": "濃い色はアプリメモリと確保されているメモリ、薄い色は圧縮メモリです。スワップがメモリの 4 分の 1 を超えるとオレンジになり、終了してよい待機中のアプリが下に表示されます。",
   "ko": "진한 색은 앱 및 와이어드 메모리, 옅은 색은 압축된 메모리입니다. 스왑이 메모리의 4분의 1을 넘으면 주황색으로 바뀌며, 종료할 만한 유휴 앱이 아래에 표시됩니다.",
   "zh-Hant": "實色是 App 與固定記憶體，淺色是已壓縮記憶體。置換超過記憶體四分之一時顯示橘色，下方會列出可結束的閒置 App。"
+ },
+ "Star Rill on GitHub…": {
+  "de": "Rill auf GitHub einen Stern geben …",
+  "es": "Dar una estrella a Rill en GitHub…",
+  "fr": "Mettre une étoile à Rill sur GitHub…",
+  "ja": "GitHub で Rill にスターを付ける…",
+  "ko": "GitHub에서 Rill에 별 주기…",
+  "zh-Hant": "在 GitHub 上給 Rill 一顆 Star…"
+ },
+ "Star on GitHub": {
+  "de": "Stern auf GitHub",
+  "es": "Estrella en GitHub",
+  "fr": "Étoile sur GitHub",
+  "ja": "GitHub でスター",
+  "ko": "GitHub에서 별 주기",
+  "zh-Hant": "去 GitHub 點 Star"
  },
  "Status": {
   "de": "Status",
