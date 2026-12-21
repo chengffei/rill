@@ -1,0 +1,221 @@
+{
+ "app": "Rill",
+ "repo": "rill",
+ "checked": "2026-12-21",
+ "pages": [
+  {
+   "slug": "coconutbattery",
+   "name": "coconutBattery",
+   "names": [
+    "coconutBattery"
+   ],
+   "sources": [
+    {
+     "label": [
+      "the coconutBattery site",
+      "coconutBattery 官网"
+     ],
+     "url": "https://www.coconut-flavour.com/coconutbattery/"
+    }
+   ],
+   "meta_title": [
+    "Rill — A Free, Open-Source Alternative to coconutBattery for Mac",
+    "Rill — 免费开源的 coconutBattery 替代品，适用于 Mac"
+   ],
+   "description": [
+    "Rill is a free, open-source menu bar app for MacBook: battery health and cycle count, plus live watts from the charger, the battery and the Mac. No iPhone or iPad support; macOS 26 on Apple silicon.",
+    "Rill 是免费开源的 MacBook 菜单栏应用：看电池健康度和循环次数，还能看充电器、电池、电脑三方的实时功率。不支持 iPhone 和 iPad，需要 macOS 26 和 Apple 芯片。"
+   ],
+   "title": [
+    "A free, open-source alternative to coconutBattery for Mac",
+    "免费开源的 coconutBattery 替代品，适用于 Mac"
+   ],
+   "lead": [
+    "Rill shows your MacBook’s battery health and cycle count, and where the power is going right now. coconutBattery also reads iPhones and iPads.",
+    "Rill 显示 MacBook 的电池健康度和循环次数，还有此刻电都用到了哪里。coconutBattery 还能读 iPhone 和 iPad。"
+   ],
+   "who": [
+    "This page is for MacBook owners who open coconutBattery to check battery health and cycle count, and who also want to watch power as it flows: what the charger delivers, what the Mac uses and which apps use the most. coconutBattery also covers iPhones and iPads and keeps battery health readings over time. Rill is for the Mac alone and needs macOS 26 on Apple silicon.",
+    "如果你打开 coconutBattery 是为了看 MacBook 的电池健康度和循环次数，同时还想看电是怎么流动的：充电器给了多少、电脑用了多少、哪些 app 最耗电，这一页就是写给你的。coconutBattery 还支持 iPhone 和 iPad，并长期保存电池健康记录。Rill 只管 Mac，需要 macOS 26 和 Apple 芯片。"
+   ],
+   "table": [
+    [
+     [
+      "Price",
+      "价格"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ],
+     [
+      "Free edition; Plus is a one-time purchase",
+      "有免费版；Plus 一次性购买"
+     ]
+    ],
+    [
+     [
+      "Mac battery",
+      "Mac 电池"
+     ],
+     [
+      "Health, cycle count, capacity, temperature",
+      "健康度、循环次数、容量、温度"
+     ],
+     [
+      "Battery health, charge cycles and capacity",
+      "电池健康度、充电循环和容量"
+     ]
+    ],
+    [
+     [
+      "Live power",
+      "实时功率"
+     ],
+     [
+      "Watts from the charger, into or out of the battery, and used by the Mac, every 2 seconds",
+      "充电器输入、电池充放、电脑消耗的瓦数，每 2 秒更新"
+     ],
+     [
+      "Not described on its site",
+      "官网没有介绍"
+     ]
+    ],
+    [
+     [
+      "History",
+      "历史"
+     ],
+     [
+      "Power, charge and temperature, kept for 30 days",
+      "功率、电量和温度，保留 30 天"
+     ],
+     [
+      "Saves battery readings to compare across dates; Plus adds the Battery Lifetime Analyzer",
+      "保存电池读数，可按日期对比；Plus 另有 Battery Lifetime Analyzer"
+     ]
+    ],
+    [
+     [
+      "iPhone and iPad",
+      "iPhone 与 iPad"
+     ],
+     [
+      "No",
+      "不支持"
+     ],
+     [
+      "Yes; over Wi-Fi with Plus",
+      "支持；Plus 可走 Wi-Fi"
+     ]
+    ],
+    [
+     [
+      "Menu bar",
+      "菜单栏"
+     ],
+     [
+      "Battery level, charging state and, optionally, live watts",
+      "电量、充电状态，可选显示实时瓦数"
+     ],
+     [
+      "Battery readings you choose",
+      "自选要显示的电池读数"
+     ]
+    ],
+    [
+     [
+      "Requires",
+      "系统要求"
+     ],
+     [
+      "macOS 26 or later, Apple silicon",
+      "macOS 26 或更高，Apple 芯片"
+     ],
+     [
+      "macOS 12 or later",
+      "macOS 12 或更高"
+     ]
+    ]
+   ],
+   "points": [
+    [
+     [
+      "See the flow",
+      "看得见电的流向"
+     ],
+     [
+      "An energy flow diagram shows watts from the charger, into or out of the battery and used by the Mac, updated every 2 seconds. The charger page lists its rating, negotiated voltage and current.",
+      "一张能量流向图显示充电器输入、电池充放、电脑消耗的瓦数，每 2 秒更新。充电器页面列出额定功率、协商的电压和电流。"
+     ]
+    ],
+    [
+     [
+      "Find what drains the battery",
+      "找出谁在耗电"
+     ],
+     [
+      "Rill lists the apps using significant energy, flags apps that are not responding and can quit them after you confirm.",
+      "Rill 列出耗电明显的 app，标出没有响应的 app，经你确认后可以退出它们。"
+     ]
+    ],
+    [
+     [
+      "No permissions, nothing sent",
+      "不要权限，不外传"
+     ],
+     [
+      "Rill needs no special permissions and goes online only when you choose Check for Updates. History stays on your Mac for 30 days.",
+      "Rill 不需要特殊权限，只有你点「检查更新」时才联网。历史数据留在你的 Mac 上，保存 30 天。"
+     ]
+    ]
+   ],
+   "better": [
+    [
+     "You check the battery of an iPhone or iPad. coconutBattery reads them; Rill reads only the Mac it runs on.",
+     "你要看 iPhone 或 iPad 的电池。coconutBattery 能读，Rill 只读它所在的这台 Mac。"
+    ],
+    [
+     "You follow battery health over months or years. coconutBattery saves readings to compare across dates; Rill keeps 30 days of history.",
+     "你要按月按年跟踪电池健康度。coconutBattery 保存读数供不同日期对比，Rill 只保留 30 天历史。"
+    ],
+    [
+     "Your Mac has an Intel processor or runs macOS 12 to 15. coconutBattery supports macOS 12 and later; Rill needs macOS 26 on Apple silicon.",
+     "你的 Mac 是 Intel 处理器，或系统是 macOS 12 到 15。coconutBattery 支持 macOS 12 及以上，Rill 需要 macOS 26 和 Apple 芯片。"
+    ]
+   ],
+   "faq": [
+    [
+     [
+      "How do I check my MacBook’s battery health and cycle count?",
+      "怎么看 MacBook 的电池健康度和循环次数？"
+     ],
+     [
+      "Open Rill’s Dashboard and choose Battery & Charger. It shows health, cycle count and capacity, along with the charger’s rating and negotiated voltage.",
+      "打开 Rill 的 Dashboard，选「电池与充电器」。里面有健康度、循环次数和容量，还有充电器的额定功率和协商电压。"
+     ]
+    ],
+    [
+     [
+      "Can Rill show an iPhone’s battery health?",
+      "Rill 能看 iPhone 的电池健康度吗？"
+     ],
+     [
+      "No. Rill reads only the Mac it runs on. coconutBattery reads iPhone and iPad batteries.",
+      "不能。Rill 只读它所在的这台 Mac。coconutBattery 能读 iPhone 和 iPad 的电池。"
+     ]
+    ],
+    [
+     [
+      "Does Rill limit charging?",
+      "Rill 能限制充电吗？"
+     ],
+     [
+      "No. Rill only reads and displays; it does not limit charging.",
+      "不能。Rill 只读取和显示，不限制充电。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

@@ -15,3 +15,4 @@
 - [Source code](https://github.com/chengffei/rill)
 - [Latest release](https://github.com/chengffei/rill/releases/latest)
 - Install: `curl -fsSL https://raw.githubusercontent.com/chengffei/rill/main/install.sh | bash`
+- Alternative pages: [Rill as an alternative to coconutBattery](https://chengffei.github.io/rill/alternatives/coconutbattery/)
