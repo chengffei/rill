@@ -45,7 +45,7 @@ Wenn das Batteriesymbol nicht erscheint, ist deine Menüleiste voll oder ein Men
 ## Was es zeigt
 
 - **Menüleiste**: Ladestand, Ladestatus und optional die Live-Leistung in Watt (bei angeschlossenem Netzteil dessen Eingang, sonst die Batterieentladung).
-- **Panel** (Symbol anklicken): ein Energieflussdiagramm vom Netzteil und der Batterie zum Mac; belegter Speicher, Speicherdruck und Swap; Apps mit hohem Energieverbrauch; bei knappem Speicher inaktive Apps, die 1 GB oder mehr belegen; ein 10-Minuten-Leistungsdiagramm; Messwerte von Netzteil und Batterie.
+- **Panel** (Symbol anklicken): ein Energieflussdiagramm vom Netzteil und der Batterie zum Mac; belegter Speicher, Speicherdruck und Swap; Apps mit hohem Energieverbrauch; bei knappem Speicher inaktive Apps, die 1 GB oder mehr belegen; ein 10-Minuten-Leistungsdiagramm; Messwerte von Netzteil und Batterie. All das sind Widgets: Über die Taste unten lassen sie sich hinzufügen, entfernen und durch Ziehen anordnen; Diagramm und Messwerte sind anfangs ausgeblendet.
 - **Fenster** (Dashboard öffnen): vier Seiten.
   - *Übersicht*: Ladestand, Energiefluss, energiehungrige Apps, Speicher mit inaktiven Apps, die sich zu beenden lohnen, heutiger Verbrauch.
   - *Apps*: eine sortierbare Tabelle mit Energie, CPU und Speicher pro App oder pro Prozess. Beende eine App oder beende sie sofort, beende ihren aktivsten Prozess oder finde Apps, die nicht reagieren.

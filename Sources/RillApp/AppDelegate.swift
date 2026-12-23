@@ -8,6 +8,7 @@ import SwiftUI
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = PowerModel()
     private let star = StarPromptModel()
+    private let widgets = PanelLayoutModel()
     private var statusItem: NSStatusItem!
     private let popover = NSPopover()
     private var dashboard: NSWindow?
@@ -107,10 +108,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             Task { @MainActor in self?.syncPopoverAppearance() }
         }
         star.onChange = { [weak self] in self?.fitPopover() }
+        widgets.onChange = { [weak self] in self?.fitPopover() }
+        // Debug: RILL_EDIT_WIDGETS=1 starts the panel in widget editing.
+        if ProcessInfo.processInfo.environment["RILL_EDIT_WIDGETS"] != nil { widgets.setEditing(true) }
         // Debug: RILL_STAR_PROMPT=1 shows the one-time star line in the panel
         // without counting days or storing anything.
         if ProcessInfo.processInfo.environment["RILL_STAR_PROMPT"] != nil { star.preview() }
-        let hosting = NSHostingController(rootView: PopoverView(model: model, star: star, onOpenDashboard: { [weak self] in
+        let hosting = NSHostingController(rootView: PopoverView(model: model, star: star, widgets: widgets, onOpenDashboard: { [weak self] in
             self?.popover.performClose(nil)
             self?.openDashboard()
         }))
@@ -196,8 +200,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // quits. The main window is captured with screencapture -l instead.
         if let path = ProcessInfo.processInfo.environment["RILL_SNAPSHOT"] {
             model.popoverVisible = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 7) { [model, star] in
-                let content = PopoverView(model: model, star: star, onOpenDashboard: {})
+            DispatchQueue.main.asyncAfter(deadline: .now() + 7) { [model, star, widgets] in
+                let content = PopoverView(model: model, star: star, widgets: widgets, onOpenDashboard: {})
                 let renderer = ImageRenderer(content: content.environment(\.colorScheme, .light))
                 renderer.scale = 2
                 if let cg = renderer.cgImage {
@@ -264,15 +268,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else if popover.isShown {
             popover.performClose(sender)
         } else {
-            // Publishing (in popoverVisible) and measuring happen before the
-            // panel shows; sizeThatFits evaluates the pending update itself.
-            model.popoverVisible = true
-            star.panelWillOpen()
-            fitPopover(force: true)
-            if Self.debug { print("popover content size \(popover.contentSize)"); fflush(stdout) }
-            popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minY)
-            popover.contentViewController?.view.window?.makeKey()
+            showPanel(from: sender)
         }
+    }
+
+    private func showPanel(from sender: NSStatusBarButton) {
+        // Publishing (in popoverVisible) and measuring happen before the
+        // panel shows; sizeThatFits evaluates the pending update itself.
+        model.popoverVisible = true
+        star.panelWillOpen()
+        fitPopover(force: true)
+        if Self.debug { print("popover content size \(popover.contentSize)"); fflush(stdout) }
+        popover.show(relativeTo: sender.bounds, of: sender, preferredEdge: .minY)
+        popover.contentViewController?.view.window?.makeKey()
     }
 
     private func showMenu() {
@@ -281,6 +289,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         open.target = self
         menu.addItem(open)
         menu.addItem(.separator())
+        let edit = NSMenuItem(title: L("编辑小组件…", "Edit Widgets…"), action: #selector(editWidgets), keyEquivalent: "")
+        edit.target = self
+        menu.addItem(edit)
         let power = NSMenuItem(title: L("在菜单栏显示实时功率", "Show Live Power in Menu Bar"), action: #selector(toggleShowsPower), keyEquivalent: "")
         power.target = self
         power.state = showsPower ? .on : .off
@@ -310,6 +321,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     @objc func openDashboardFromMenu() { openDashboard() }
+    /// Opens the panel in widget editing, once the menu has finished closing.
+    @objc private func editWidgets() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let button = self.statusItem.button else { return }
+            self.widgets.setEditing(true)
+            if !self.popover.isShown { self.showPanel(from: button) }
+        }
+    }
+
     @objc func openSettingsFromMenu() { openSettings() }
 
     @objc func showPage(_ sender: NSMenuItem) {
@@ -355,6 +375,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 extension AppDelegate: NSPopoverDelegate {
     func popoverDidClose(_ notification: Notification) {
         model.popoverVisible = false
+        widgets.setEditing(false)
     }
 }
 

@@ -175,6 +175,14 @@
   "ko": "실제 입력",
   "zh-Hant": "實際輸入"
  },
+ "Add Widgets": {
+  "de": "Widgets hinzufügen",
+  "es": "Añadir widgets",
+  "fr": "Ajouter des widgets",
+  "ja": "ウィジェットを追加",
+  "ko": "위젯 추가",
+  "zh-Hant": "加入小工具"
+ },
  "App Not Responding": {
   "de": "App reagiert nicht",
   "es": "App que no responde",
@@ -455,6 +463,14 @@
   "ko": "다크",
   "zh-Hant": "深色"
  },
+ "Done": {
+  "de": "Fertig",
+  "es": "Listo",
+  "fr": "Terminé",
+  "ja": "完了",
+  "ko": "완료",
+  "zh-Hant": "完成"
+ },
  "Download": {
   "de": "Laden",
   "es": "Descargar",
@@ -462,6 +478,14 @@
   "ja": "ダウンロード",
   "ko": "다운로드",
   "zh-Hant": "前往下載"
+ },
+ "Edit Widgets…": {
+  "de": "Widgets bearbeiten …",
+  "es": "Editar widgets…",
+  "fr": "Modifier les widgets…",
+  "ja": "ウィジェットを編集…",
+  "ko": "위젯 편집…",
+  "zh-Hant": "編輯小工具⋯"
  },
  "Elevated": {
   "de": "Erhöht",
@@ -510,6 +534,14 @@
   "ja": "エネルギー",
   "ko": "에너지",
   "zh-Hant": "耗電"
+ },
+ "Energy Flow": {
+  "de": "Energiefluss",
+  "es": "Flujo de energía",
+  "fr": "Flux d’énergie",
+  "ja": "エネルギーフロー",
+  "ko": "에너지 흐름",
+  "zh-Hant": "能量流向"
  },
  "Energy Used by Mac": {
   "de": "Energieverbrauch des Mac",
@@ -823,6 +855,22 @@
   "ko": "모델",
   "zh-Hant": "型號"
  },
+ "Move Down": {
+  "de": "Nach unten",
+  "es": "Bajar",
+  "fr": "Descendre",
+  "ja": "下に移動",
+  "ko": "아래로 이동",
+  "zh-Hant": "下移"
+ },
+ "Move Up": {
+  "de": "Nach oben",
+  "es": "Subir",
+  "fr": "Monter",
+  "ja": "上に移動",
+  "ko": "위로 이동",
+  "zh-Hant": "上移"
+ },
  "Name": {
   "de": "Name",
   "es": "Nombre",
@@ -1103,6 +1151,14 @@
   "ko": "정격 전력",
   "zh-Hant": "額定功率"
  },
+ "Remove “%@”": {
+  "de": "„%@“ entfernen",
+  "es": "Eliminar “%@”",
+  "fr": "Supprimer « %@ »",
+  "ja": "“%@”を削除",
+  "ko": "‘%@’ 제거",
+  "zh-Hant": "移除「%@」"
+ },
  "Report an Issue…": {
   "de": "Problem melden …",
   "es": "Informar de un problema…",
@@ -1110,6 +1166,14 @@
   "ja": "問題を報告…",
   "ko": "문제 보고…",
   "zh-Hant": "回報問題⋯"
+ },
+ "Restore Defaults": {
+  "de": "Standard wiederherstellen",
+  "es": "Restaurar valores",
+  "fr": "Rétablir les réglages par défaut",
+  "ja": "デフォルトに戻す",
+  "ko": "기본값 복원",
+  "zh-Hant": "回復預設值"
  },
  "Rill %@ is available": {
   "de": "Rill %@ ist verfügbar",

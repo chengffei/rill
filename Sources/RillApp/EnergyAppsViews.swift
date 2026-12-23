@@ -1,25 +1,21 @@
 import RillCore
 import SwiftUI
 
-/// The panel's activity card: memory, apps using significant energy and,
-/// when memory is short, idle apps holding a lot of it. One card instead of
-/// three keeps the panel short enough to show memory at all (2026-11-26).
-struct ActivityCard: View {
+/// The panel's memory widget: usage and, when memory is short, idle apps
+/// holding a lot of it.
+struct MemoryCard: View {
     let model: PowerModel
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let load = model.systemLoad {
                 MemoryRow(load: load)
-                Divider()
             }
-            HeavyAppsRow(apps: model.heavyApps)
             if model.memoryTight, !model.idleMemoryApps.isEmpty {
                 Divider()
                 IdleMemoryRow(apps: model.idleMemoryApps)
             }
         }
-        .padding(14)
     }
 }
 

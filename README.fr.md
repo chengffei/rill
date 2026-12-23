@@ -45,7 +45,7 @@ Si l’icône de batterie n’apparaît pas, votre barre des menus est pleine ou
 ## Ce qu’il affiche
 
 - **Barre des menus** : niveau de batterie, état de charge et, en option, la puissance en direct en watts (entrée du chargeur lorsqu’il est branché, sinon décharge de la batterie).
-- **Panneau** (cliquez sur l’icône) : un schéma du flux d’énergie du chargeur et de la batterie vers le Mac ; mémoire utilisée, pression et swap ; apps consommant beaucoup d’énergie ; quand la mémoire vient à manquer, les apps inactives occupant 1 Go ou plus ; un graphique de puissance sur 10 minutes ; les mesures du chargeur et de la batterie.
+- **Panneau** (cliquez sur l’icône) : un schéma du flux d’énergie du chargeur et de la batterie vers le Mac ; mémoire utilisée, pression et swap ; apps consommant beaucoup d’énergie ; quand la mémoire vient à manquer, les apps inactives occupant 1 Go ou plus ; un graphique de puissance sur 10 minutes ; les mesures du chargeur et de la batterie. Ce sont des widgets : le bouton du bas permet de les ajouter, de les supprimer et de les réordonner par glissement ; le graphique et les mesures sont masqués au départ.
 - **Fenêtre** (Ouvrir le tableau de bord) : quatre pages.
   - *Aperçu* : charge, flux d’énergie, apps gourmandes en énergie, mémoire avec les apps inactives à quitter, consommation du jour.
   - *Apps* : un tableau triable de l’énergie, du CPU et de la mémoire par app ou par processus. Quittez ou forcez à quitter une app, arrêtez son processus le plus actif, ou repérez les apps qui ne répondent pas.

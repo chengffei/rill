@@ -17,6 +17,7 @@ enum Palette {
 struct PopoverView: View {
     let model: PowerModel
     let star: StarPromptModel
+    let widgets: PanelLayoutModel
     var onOpenDashboard: () -> Void
     @ObservedObject private var settings = AppSettings.shared
     @Environment(\.colorScheme) private var scheme
@@ -26,23 +27,16 @@ struct PopoverView: View {
         VStack(alignment: .leading, spacing: 12) {
             if let s = model.snapshot {
                 header(s)
-                FlowView(snapshot: s)
-                    .glassCard()
-                ActivityCard(model: model)
-                    .glassCard()
-                chart
-                details(s)
-                    .padding(14)
-                    .glassCard()
-                Button(action: onOpenDashboard) {
-                    Label(L("打开 Dashboard", "Open Dashboard"), systemImage: "chart.xyaxis.line")
-                        .font(.system(size: 13, weight: .medium))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 3)
+                if !widgets.layout.shown.isEmpty {
+                    WidgetStack(model: widgets, spacing: 12) { widget($0, s) }
+                        .zIndex(1)  // a dragged card stays above the gallery
                 }
-                .buttonStyle(.glass)
-                .controlSize(.large)
-                if star.visible { StarPromptRow(model: star) }
+                if widgets.editing {
+                    WidgetGallery(model: widgets)
+                } else {
+                    footer
+                    if star.visible { StarPromptRow(model: star) }
+                }
             } else {
                 Text(L("这台 Mac 没有读到电池", "No battery found on this Mac"))
                     .foregroundStyle(Palette.secondary)
@@ -58,6 +52,39 @@ struct PopoverView: View {
         // gets a matching dark wash so the cards sit on an even ground.
         .background((scheme == .dark ? Color(white: 0.12).opacity(0.6) : Color(white: 0.98).opacity(0.72))
             .ignoresSafeArea())
+    }
+
+    // MARK: Widgets
+
+    @ViewBuilder
+    private func widget(_ w: PanelWidget, _ s: PowerSnapshot) -> some View {
+        switch w {
+        case .flow: FlowView(snapshot: s)
+        case .memory: MemoryCard(model: model).padding(14)
+        case .energy: HeavyAppsRow(apps: model.heavyApps).padding(14)
+        case .chart: chart.padding(14)
+        case .battery: details(s).padding(14)
+        }
+    }
+
+    private var footer: some View {
+        HStack(spacing: 8) {
+            Button(action: onOpenDashboard) {
+                Label(L("打开 Dashboard", "Open Dashboard"), systemImage: "chart.xyaxis.line")
+                    .font(.system(size: 13, weight: .medium))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 3)
+            }
+            Button { widgets.setEditing(true) } label: {
+                Image(systemName: "slider.horizontal.3")
+                    .font(.system(size: 13, weight: .medium))
+                    .padding(.vertical, 3)
+            }
+            .help(L("编辑小组件…", "Edit Widgets…"))
+            .accessibilityLabel(L("编辑小组件…", "Edit Widgets…"))
+        }
+        .buttonStyle(.glass)
+        .controlSize(.large)
     }
 
     // MARK: Header
@@ -145,8 +172,6 @@ struct PopoverView: View {
             .chartLegend(position: .bottom, spacing: 6)
             .frame(height: 100)
         }
-        .padding(14)
-        .glassCard()
     }
 
     // MARK: Details
