@@ -56,6 +56,16 @@ public final class HistoryStore {
         return out.sorted { $0.t < $1.t }
     }
 
+    private var sleepFile: URL { directory.appendingPathComponent("last-sleep.json") }
+
+    public func saveSleep(_ s: SleepRecord) {
+        try? encoder.encode(s).write(to: sleepFile, options: .atomic)
+    }
+
+    public func loadSleep() -> SleepRecord? {
+        (try? Data(contentsOf: sleepFile)).flatMap { try? decoder.decode(SleepRecord.self, from: $0) }
+    }
+
     /// Deletes day files older than `keepDays`.
     public func prune(now: Date = Date()) {
         let cutoff = Calendar.current.date(byAdding: .day, value: -keepDays, to: Calendar.current.startOfDay(for: now))!

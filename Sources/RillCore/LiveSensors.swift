@@ -43,6 +43,27 @@ public final class LiveSensors {
             temperature: smc.double("TB0T")
         )
     }
+
+    /// Charge left as a percentage of a full charge, to a few hundredths:
+    /// remaining over full capacity in mAh (B0RM, B0FC). It runs a few points
+    /// below the menu bar's percentage, so use it for differences only.
+    public func level() -> Double? {
+        guard let left = smc.double("B0RM"), let full = smc.double("B0FC"), full > 0 else { return nil }
+        return left / full * 100
+    }
+
+    /// The display backlight's key moved between chip generations: PDBR on
+    /// M1 and M4, PBwo on M5, PBLR on M6 (from Stats' sensor list). On an M1
+    /// Pro, dimming by a quarter took PDBR from 4.4 to 3.0 W, and four busy
+    /// cores took PHPC from 9 to 21 W with the whole Mac up by as much
+    /// (2026-12-23). PU1R and PU2R are the ports; not tried with a device.
+    public func breakdown() -> PowerBreakdown {
+        let ports = ["PU1R", "PU2R"].compactMap(smc.double)
+        return PowerBreakdown(
+            chip: smc.double("PHPC").flatMap { $0 > 0 ? $0 : nil },
+            display: ["PDBR", "PBwo", "PBLR"].lazy.compactMap(smc.double).first { $0 > 0 },
+            usb: ports.isEmpty ? nil : ports.reduce(0) { $0 + max(0, $1) })
+    }
 }
 
 extension PowerSnapshot {

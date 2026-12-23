@@ -3,15 +3,15 @@ import Foundation
 /// The cards the panel can show. The battery percentage on top and the
 /// buttons at the bottom are fixed; everything between is one of these.
 public enum PanelWidget: String, CaseIterable, Identifiable, Sendable {
-    case flow, memory, energy, chart, battery
+    case flow, breakdown, memory, energy, sleep, blockers, today, chart, battery
     public var id: String { rawValue }
 }
 
 /// Which widgets the panel shows, top to bottom, and the arithmetic for
 /// dragging one to a new place. Hidden widgets are simply absent.
 public struct PanelLayout: Equatable, Sendable {
-    /// What changes by the second or calls for action. The 10-minute chart
-    /// and the battery readings are one click away in the gallery.
+    /// What changes by the second or calls for action, kept short; the rest
+    /// is one click away in the gallery.
     public static let standard = PanelLayout(shown: [.flow, .memory, .energy])
 
     public private(set) var shown: [PanelWidget]

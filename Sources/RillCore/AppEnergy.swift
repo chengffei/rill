@@ -204,7 +204,6 @@ public struct AppEnergyTracker: Sendable {
 /// Reads every readable process's counters.
 public final class ProcessEnergyReader {
     private typealias ResponsibleFn = @convention(c) (pid_t) -> pid_t
-    private let responsibleFor: ResponsibleFn?
     private struct Identity {
         let key: String
         let responsible: pid_t
@@ -221,12 +220,6 @@ public final class ProcessEnergyReader {
     private let tickNS: Double
 
     public init() {
-        // Exported by libsystem; the same call Activity Monitor's grouping relies on.
-        if let sym = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid") {
-            responsibleFor = unsafeBitCast(sym, to: ResponsibleFn.self)
-        } else {
-            responsibleFor = nil
-        }
         var tb = mach_timebase_info()
         mach_timebase_info(&tb)
         tickNS = tb.denom == 0 ? 1 : Double(tb.numer) / Double(tb.denom)
@@ -255,8 +248,7 @@ public final class ProcessEnergyReader {
             if let cached = cache[pid], cached.started == info.ri_proc_start_abstime {
                 id = cached
             } else {
-                let r = responsibleFor?(pid) ?? pid
-                let owner = r > 0 ? r : pid
+                let owner = Self.responsiblePID(pid)
                 let own = Self.path(pid)
                 id = Identity(key: Self.appKey(forExecutable: Self.path(owner) ?? own ?? "pid \(pid)"),
                               responsible: owner,
@@ -275,6 +267,18 @@ public final class ProcessEnergyReader {
             cache = cache.filter { live.contains($0.key) }
         }
         return out
+    }
+
+    private static let responsible: ResponsibleFn? =
+        dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid")
+            .map { unsafeBitCast($0, to: ResponsibleFn.self) }
+
+    /// The process macOS holds responsible for `pid` (a terminal for what
+    /// runs in it), or `pid` itself. Exported by libsystem; the same call
+    /// Activity Monitor's grouping relies on.
+    public static func responsiblePID(_ pid: pid_t) -> pid_t {
+        let r = responsible?(pid) ?? pid
+        return r > 0 ? r : pid
     }
 
     public static func path(_ pid: pid_t) -> String? {

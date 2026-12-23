@@ -23,6 +23,14 @@
   "ko": "%2$@ 중 %1$@, 압축 %3$@",
   "zh-Hant": "%1$@ / %2$@，壓縮 %3$@"
  },
+ "%1$@, %2$@ per hour": {
+  "de": "%1$@, %2$@ pro Stunde",
+  "es": "%1$@, %2$@ por hora",
+  "fr": "%1$@, %2$@ par heure",
+  "ja": "%1$@、1 時間あたり %2$@",
+  "ko": "%1$@, 시간당 %2$@",
+  "zh-Hant": "%1$@，每小時 %2$@"
+ },
  "%1$@: %2$@, unused for %3$@. Click to quit": {
   "de": "%1$@: %2$@, seit %3$@ ungenutzt. Zum Beenden klicken",
   "es": "%1$@: %2$@, sin usar desde hace %3$@. Haz clic para salir",
@@ -71,6 +79,14 @@
   "ko": "%@ 남음",
   "zh-Hant": "剩餘 %@"
  },
+ "%@ less than the last 7 days by this time": {
+  "de": "%@ weniger als in den letzten 7 Tagen um diese Zeit",
+  "es": "%@ menos que en los últimos 7 días a esta hora",
+  "fr": "%@ de moins que les 7 derniers jours à la même heure",
+  "ja": "過去 7 日間の同時刻より %@ 少ない",
+  "ko": "최근 7일 같은 시각보다 %@ 적음",
+  "zh-Hant": "比近 7 天同一時刻少 %@"
+ },
  "%@ min": {
   "de": "%@ Min.",
   "es": "%@ min",
@@ -78,6 +94,14 @@
   "ja": "%@ 分",
   "ko": "%@분",
   "zh-Hant": "%@ 分鐘"
+ },
+ "%@ more than the last 7 days by this time": {
+  "de": "%@ mehr als in den letzten 7 Tagen um diese Zeit",
+  "es": "%@ más que en los últimos 7 días a esta hora",
+  "fr": "%@ de plus que les 7 derniers jours à la même heure",
+  "ja": "過去 7 日間の同時刻より %@ 多い",
+  "ko": "최근 7일 같은 시각보다 %@ 많음",
+  "zh-Hant": "比近 7 天同一時刻多 %@"
  },
  "(Not Responding)": {
   "de": "(Reagiert nicht)",
@@ -167,6 +191,14 @@
   "ko": "Rill에 관하여",
   "zh-Hant": "關於 Rill"
  },
+ "About the same as the last 7 days by this time": {
+  "de": "Etwa wie in den letzten 7 Tagen um diese Zeit",
+  "es": "Similar a los últimos 7 días a esta hora",
+  "fr": "Comme les 7 derniers jours à la même heure",
+  "ja": "過去 7 日間の同時刻とほぼ同じ",
+  "ko": "최근 7일 같은 시각과 비슷함",
+  "zh-Hant": "與近 7 天同一時刻差不多"
+ },
  "Actual Input": {
   "de": "Tatsächlicher Eingang",
   "es": "Entrada real",
@@ -206,6 +238,14 @@
   "ja": "外観",
   "ko": "화면 모드",
   "zh-Hant": "外觀"
+ },
+ "Appears after 30 minutes asleep on battery": {
+  "de": "Erscheint nach 30 Minuten Ruhezustand im Batteriebetrieb",
+  "es": "Aparece tras 30 minutos en reposo con batería",
+  "fr": "S’affiche après 30 minutes de veille sur batterie",
+  "ja": "バッテリーで 30 分以上スリープすると表示されます",
+  "ko": "배터리로 30분 이상 잠자기 후 표시됩니다",
+  "zh-Hant": "使用電池睡眠超過 30 分鐘後顯示"
  },
  "Apps": {
   "de": "Apps",
@@ -391,6 +431,14 @@
   "ko": "업데이트 확인…",
   "zh-Hant": "檢查更新項目⋯"
  },
+ "Chip": {
+  "de": "Chip",
+  "es": "Chip",
+  "fr": "Puce",
+  "ja": "チップ",
+  "ko": "칩",
+  "zh-Hant": "晶片"
+ },
  "Close Window": {
   "de": "Fenster schließen",
   "es": "Cerrar ventana",
@@ -398,6 +446,14 @@
   "ja": "ウインドウを閉じる",
   "ko": "윈도우 닫기",
   "zh-Hant": "關閉視窗"
+ },
+ "Compared with your usual after 3 days of records": {
+  "de": "Vergleich mit dem Üblichen nach 3 Tagen Aufzeichnung",
+  "es": "Se comparará con lo habitual tras 3 días de registros",
+  "fr": "Comparaison avec l’habitude après 3 jours de relevés",
+  "ja": "3 日分の記録がたまると普段と比較します",
+  "ko": "3일간 기록되면 평소와 비교합니다",
+  "zh-Hant": "記錄滿 3 天後與平時比較"
  },
  "Connected": {
   "de": "Verbunden",
@@ -462,6 +518,22 @@
   "ja": "ダーク",
   "ko": "다크",
   "zh-Hant": "深色"
+ },
+ "Display": {
+  "de": "Display",
+  "es": "Pantalla",
+  "fr": "Écran",
+  "ja": "画面",
+  "ko": "화면",
+  "zh-Hant": "螢幕"
+ },
+ "Display on, ": {
+  "de": "Display an, ",
+  "es": "Pantalla activa, ",
+  "fr": "Écran allumé, ",
+  "ja": "画面オン、",
+  "ko": "화면 켜짐, ",
+  "zh-Hant": "螢幕常亮，"
  },
  "Done": {
   "de": "Fertig",
@@ -543,6 +615,14 @@
   "ko": "에너지 흐름",
   "zh-Hant": "能量流向"
  },
+ "Energy Today": {
+  "de": "Energie heute",
+  "es": "Energía de hoy",
+  "fr": "Énergie du jour",
+  "ja": "今日の電力量",
+  "ko": "오늘 사용량",
+  "zh-Hant": "今日用電"
+ },
  "Energy Used by Mac": {
   "de": "Energieverbrauch des Mac",
   "es": "Energía consumida por el Mac",
@@ -566,6 +646,14 @@
   "ja": "フルスクリーンにする",
   "ko": "전체 화면 시작",
   "zh-Hant": "進入全螢幕"
+ },
+ "Faster than normal. Check what prevents sleep before closing the lid": {
+  "de": "Schneller als normal. Vor dem Zuklappen prüfen, was den Ruhezustand verhindert",
+  "es": "Más rápido de lo normal. Antes de cerrar la tapa, comprueba qué impide el reposo",
+  "fr": "Plus rapide que la normale. Avant de fermer l’écran, vérifiez ce qui empêche la veille",
+  "ja": "通常より速い消費です。閉じる前にスリープを妨げている App を確認してください",
+  "ko": "평소보다 빠릅니다. 덮개를 닫기 전에 잠자기를 방지하는 앱을 확인하세요",
+  "zh-Hant": "比正常快，闔上上蓋前看看哪些 App 在阻止睡眠"
  },
  "File": {
   "de": "Ablage",
@@ -614,6 +702,14 @@
   "ja": "充電器から",
   "ko": "충전기에서",
   "zh-Hant": "來自充電器"
+ },
+ "From the Mac’s own sensors. Other covers memory, storage, wireless, speakers and conversion losses.": {
+  "de": "Von den Sensoren des Mac. „Andere“ umfasst Speicher, Laufwerk, Funk, Lautsprecher und Wandlungsverluste.",
+  "es": "De los sensores del Mac. “Otros” incluye memoria, almacenamiento, conexiones inalámbricas, altavoces y pérdidas de conversión.",
+  "fr": "D’après les capteurs du Mac. « Autre » comprend la mémoire, le stockage, le sans-fil, les haut-parleurs et les pertes de conversion.",
+  "ja": "Mac 内蔵センサーの値です。「その他」にはメモリ、ストレージ、ワイヤレス、スピーカー、変換損失が含まれます。",
+  "ko": "Mac 자체 센서 값입니다. ‘기타’에는 메모리, 저장 장치, 무선, 스피커, 변환 손실이 포함됩니다.",
+  "zh-Hant": "來自系統感測器。「其他」包括記憶體、儲存裝置、無線、揚聲器和供電損耗。"
  },
  "Full in %@": {
   "de": "Voll in %@",
@@ -951,6 +1047,14 @@
   "ko": "메모리를 많이 차지하는 유휴 앱 없음",
   "zh-Hant": "沒有閒置且佔用大量記憶體的 App"
  },
+ "None": {
+  "de": "Keine",
+  "es": "Ninguna",
+  "fr": "Aucune",
+  "ja": "なし",
+  "ko": "없음",
+  "zh-Hant": "沒有"
+ },
  "Normal": {
   "de": "Normal",
   "es": "Normal",
@@ -1031,6 +1135,14 @@
   "ko": "로그인 시 열기",
   "zh-Hant": "登入時打開"
  },
+ "Other": {
+  "de": "Andere",
+  "es": "Otros",
+  "fr": "Autre",
+  "ja": "その他",
+  "ko": "기타",
+  "zh-Hant": "其他"
+ },
  "Out ": {
   "de": "Aus ",
   "es": "Salida ",
@@ -1071,6 +1183,14 @@
   "ko": "전력",
   "zh-Hant": "功率"
  },
+ "Power Breakdown": {
+  "de": "Leistungsaufteilung",
+  "es": "Desglose de potencia",
+  "fr": "Répartition de la puissance",
+  "ja": "電力の内訳",
+  "ko": "전력 구성",
+  "zh-Hant": "功率組成"
+ },
  "Pressure": {
   "de": "Druck",
   "es": "Presión",
@@ -1078,6 +1198,14 @@
   "ja": "プレッシャー",
   "ko": "압력",
   "zh-Hant": "壓力"
+ },
+ "Preventing Sleep": {
+  "de": "Verhindert Ruhezustand",
+  "es": "Impiden el reposo",
+  "fr": "Empêche la veille",
+  "ja": "スリープを妨げている項目",
+  "ko": "잠자기 방지 중",
+  "zh-Hant": "阻止睡眠"
  },
  "Process": {
   "de": "Prozess",
@@ -1279,6 +1407,14 @@
   "ko": "배터리 아이콘 옆에 충전기 입력 또는 배터리 방전을 와트로 표시합니다.",
   "zh-Hant": "在電池圖像旁以瓦數顯示充電器輸入或電池放電。"
  },
+ "Sleep Drain": {
+  "de": "Verbrauch im Ruhezustand",
+  "es": "Descarga en reposo",
+  "fr": "Décharge en veille",
+  "ja": "スリープ中の消費",
+  "ko": "잠자기 중 소모",
+  "zh-Hant": "睡眠耗電"
+ },
  "Solid: app and wired memory; light: compressed. Swap turns orange past a quarter of memory, and idle apps worth quitting are listed below.": {
   "de": "Voll: App- und gesicherter Speicher; hell: komprimiert. Swap wird über einem Viertel des Speichers orange, inaktive Apps zum Beenden stehen darunter.",
   "es": "Sólido: memoria de apps y residente; claro: comprimida. El intercambio se vuelve naranja al superar un cuarto de la memoria, y abajo se listan las apps inactivas que conviene cerrar.",
@@ -1350,6 +1486,30 @@
   "ja": "温度",
   "ko": "온도",
   "zh-Hant": "溫度"
+ },
+ "The last sleep on battery. Sleeps on a charger or under 30 minutes don’t count.": {
+  "de": "Der letzte Ruhezustand im Batteriebetrieb. Am Netzteil oder unter 30 Minuten zählt nicht.",
+  "es": "El último reposo con batería. No cuentan los conectados al cargador ni los de menos de 30 minutos.",
+  "fr": "La dernière veille sur batterie. Celles sur chargeur ou de moins de 30 minutes ne comptent pas.",
+  "ja": "バッテリー使用時の直近のスリープです。充電中や 30 分未満のスリープは含みません。",
+  "ko": "배터리로 잠자기한 가장 최근 기록입니다. 충전 중이거나 30분 미만인 경우는 제외됩니다.",
+  "zh-Hant": "最近一次使用電池的睡眠。接著充電器的睡眠和不到 30 分鐘的不算。"
+ },
+ "These apps keep the Mac from sleeping when idle, and for how long so far. Closing the lid usually still puts it to sleep.": {
+  "de": "Diese Apps verhindern den Ruhezustand bei Inaktivität; angegeben ist die bisherige Dauer. Zuklappen versetzt den Mac meist trotzdem in den Ruhezustand.",
+  "es": "Estas apps impiden que el Mac entre en reposo cuando está inactivo; se indica cuánto llevan. Al cerrar la tapa suele entrar en reposo igualmente.",
+  "fr": "Ces apps empêchent le Mac de se mettre en veille lorsqu’il est inactif, avec la durée écoulée. Fermer l’écran le met généralement quand même en veille.",
+  "ja": "これらの App は、待機中の Mac の自動スリープを妨げています。時間は継続時間です。通常、閉じればスリープします。",
+  "ko": "이 앱들은 유휴 상태에서 Mac이 잠자기에 들어가지 못하게 합니다. 시간은 지속 시간입니다. 덮개를 닫으면 대개 잠자기에 들어갑니다.",
+  "zh-Hant": "這些 App 讓 Mac 閒置時不自動睡眠，時間是已持續多久。闔上上蓋通常仍會睡眠。"
+ },
+ "This Mac doesn’t report power by part": {
+  "de": "Dieser Mac liefert keine Einzelwerte",
+  "es": "Este Mac no ofrece lecturas por componente",
+  "fr": "Ce Mac ne fournit pas de mesures détaillées",
+  "ja": "この Mac では内訳を取得できません",
+  "ko": "이 Mac은 항목별 전력을 제공하지 않습니다",
+  "zh-Hant": "這部 Mac 沒有提供分項讀數"
  },
  "This app isn't responding, so Quit may not work. Force Quit closes it at once and loses unsaved changes.": {
   "de": "Diese App reagiert nicht, „Beenden“ funktioniert daher evtl. nicht. „Sofort beenden“ schließt sie sofort, nicht gesicherte Änderungen gehen verloren.",

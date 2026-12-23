@@ -23,6 +23,21 @@ struct PopoverView: View {
     @Environment(\.colorScheme) private var scheme
 
     var body: some View {
+        // With every widget on, the panel is taller than a laptop screen;
+        // the app delegate caps its height and the content then scrolls.
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+        }
+        .frame(width: 360)
+        // A wash under the cards: the popover's own glass over a dark
+        // wallpaper made the whole panel read grey (2026-11-05). Dark mode
+        // gets a matching dark wash so the cards sit on an even ground.
+        .background((scheme == .dark ? Color(white: 0.12).opacity(0.6) : Color(white: 0.98).opacity(0.72))
+            .ignoresSafeArea())
+    }
+
+    private var content: some View {
         GlassEffectContainer(spacing: 12) {
         VStack(alignment: .leading, spacing: 12) {
             if let s = model.snapshot {
@@ -47,11 +62,6 @@ struct PopoverView: View {
         .padding(14)
         .frame(width: 360)
         .id(settings.language)
-        // A wash under the cards: the popover's own glass over a dark
-        // wallpaper made the whole panel read grey (2026-11-05). Dark mode
-        // gets a matching dark wash so the cards sit on an even ground.
-        .background((scheme == .dark ? Color(white: 0.12).opacity(0.6) : Color(white: 0.98).opacity(0.72))
-            .ignoresSafeArea())
     }
 
     // MARK: Widgets
@@ -60,8 +70,12 @@ struct PopoverView: View {
     private func widget(_ w: PanelWidget, _ s: PowerSnapshot) -> some View {
         switch w {
         case .flow: FlowView(snapshot: s)
+        case .breakdown: BreakdownWidget(breakdown: model.breakdown, systemWatts: s.systemWatts).padding(14)
         case .memory: MemoryCard(model: model).padding(14)
         case .energy: HeavyAppsRow(apps: model.heavyApps).padding(14)
+        case .sleep: SleepWidget(sleep: model.lastSleep).padding(14)
+        case .blockers: SleepBlockersWidget(blockers: model.sleepBlockers).padding(14)
+        case .today: TodayWidget(today: model.today).padding(14)
         case .chart: chart.padding(14)
         case .battery: details(s).padding(14)
         }

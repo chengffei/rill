@@ -15,7 +15,7 @@ import RillCore
 final class PowerModel {
     private(set) var snapshot: PowerSnapshot?
     private(set) var history = PowerHistory(window: 10 * 60)
-    /// Completed minute records for the last 7 days; changes once a minute.
+    /// Completed minute records for the last 8 days; changes once a minute.
     private(set) var minutes: [MinuteRecord] = []
     /// The minute in progress, for live totals.
     private(set) var partialMinute: MinuteRecord?
@@ -32,6 +32,14 @@ final class PowerModel {
     /// Memory pressure above normal or heavy swapping; the panel then
     /// suggests quitting `idleMemoryApps`.
     private(set) var memoryTight = false
+    /// The Mac's draw by part; nil until first read or without the SMC.
+    private(set) var breakdown: PowerBreakdown?
+    /// The last sleep on battery.
+    private(set) var lastSleep: SleepRecord?
+    /// Apps keeping the Mac awake, as of the last energy reading.
+    private(set) var sleepBlockers: [SleepBlocker] = []
+    /// Today's use against the usual; changes once a minute.
+    private(set) var today: TodayEnergy?
     /// False until the first two energy readings give a rate.
     private(set) var energyMeasured = false
 
@@ -62,6 +70,7 @@ final class PowerModel {
     @ObservationIgnored private var registry: PowerSnapshot?
     @ObservationIgnored private var registryDate = Date.distantPast
     @ObservationIgnored private let sensors = LiveSensors()
+    @ObservationIgnored private var sleepTracker = SleepTracker()
     @ObservationIgnored private var timer: Timer?
     @ObservationIgnored private var smoothed: LiveReading?
 
@@ -76,11 +85,18 @@ final class PowerModel {
     static let energyIntervalShown: TimeInterval = 4
     static let energyIntervalHidden: TimeInterval = 20
 
+    /// A day more than the History page's longest range, so "today against
+    /// the last seven days" has seven whole days to look back on.
+    private static let minutesKept: TimeInterval = 8 * 86400
+
     func start(interval: TimeInterval = 2) {
         store.prune()
-        savedMinutes = store.load(since: Date().addingTimeInterval(-7 * 86400))
+        savedMinutes = store.load(since: Date().addingTimeInterval(-Self.minutesKept))
         minutes = savedMinutes
+        today = TodayEnergy(records: savedMinutes)
+        lastSleep = store.loadSleep() ?? SleepRecord.latest(in: savedMinutes)
         watchApps()
+        watchSleep()
         sample()
         timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.sample() }
@@ -113,13 +129,14 @@ final class PowerModel {
             if let done = aggregator.add(s) {
                 store.append(done)
                 savedMinutes.append(done)
-                let cutoff = now.addingTimeInterval(-7 * 86400)
+                let cutoff = now.addingTimeInterval(-Self.minutesKept)
                 if let first = savedMinutes.first, first.t < cutoff {
                     savedMinutes.removeAll { $0.t < cutoff }
                 }
                 minutesDirty = true
             }
         }
+        followSleep(at: now)
         if isVisible { publish() }
         onUpdate?(s)
     }
@@ -148,6 +165,34 @@ final class PowerModel {
             handle(NSWorkspace.didLaunchApplicationNotification) { $0.noteSeen($1, at: Date()) },
             handle(NSWorkspace.didTerminateApplicationNotification) { $0.forget($1) },
         ]
+    }
+
+    private func watchSleep() {
+        let center = NSWorkspace.shared.notificationCenter
+        workspaceObservers += [
+            center.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    guard let self, let level = self.sensors?.level() else { return }
+                    self.sleepTracker.willSleep(at: Date(), level: level, plugged: self.latest?.externalConnected ?? false)
+                }
+            },
+            center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.sleepTracker.didWake() }
+            },
+        ]
+    }
+
+    /// A display that is on tells a real wake from the Mac waking itself.
+    private func followSleep(at now: Date) {
+        guard sleepTracker.isAsleep, let level = sensors?.level() else { return }
+        let displayOn = NSScreen.screens.contains { screen in
+            let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber
+            return id.map { CGDisplayIsAsleep($0.uint32Value) == 0 } ?? false
+        }
+        if let s = sleepTracker.sample(at: now, level: level, plugged: latest?.externalConnected ?? false, displayOn: displayOn) {
+            store.saveSleep(s)
+            lastSleep = s
+        }
     }
 
     /// The same key the energy reader groups by: the outermost .app.
@@ -204,6 +249,7 @@ final class PowerModel {
             readEnergy(at: now)
         }
         appsDirty = true
+        breakdown = nil  // don't blend with a reading from the last opening
         publish()
     }
 
@@ -213,7 +259,12 @@ final class PowerModel {
         partialMinute = aggregator.partial()
         if minutesDirty {
             minutes = savedMinutes
+            today = TodayEnergy(records: savedMinutes)
             minutesDirty = false
+        }
+        if popoverVisible {
+            let parts = sensors?.breakdown().smoothed(from: breakdown)
+            if parts != breakdown { breakdown = parts }
         }
         if appsDirty {
             refreshApps()
@@ -241,6 +292,10 @@ final class PowerModel {
         if tight != memoryTight { memoryTight = tight }
         // The panel shows memory too, so the load goes out whenever anything is visible.
         if latestLoad != systemLoad { systemLoad = latestLoad }
+        if popoverVisible {
+            let blockers = SleepBlockers.read()
+            if blockers != sleepBlockers { sleepBlockers = blockers }
+        }
         if dashboardVisible {
             if latestCPUHistory != cpuHistory { cpuHistory = latestCPUHistory }
             let everything = stuck + all.filter { !stuckKeys.contains($0.key) }

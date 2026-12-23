@@ -257,7 +257,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
               let hosting = popover.contentViewController as? NSHostingController<PopoverView> else { return }
         // fittingSize squeezes the chart and rows to their minimum; ask
         // SwiftUI for the ideal height at the panel's fixed width instead.
-        let size = hosting.sizeThatFits(in: NSSize(width: 360, height: 2000))
+        let screen = statusItem.button?.window?.screen ?? NSScreen.main
+        let tallest = (screen?.visibleFrame.height ?? 800) - 24
+        var size = hosting.sizeThatFits(in: NSSize(width: 360, height: tallest))
+        size.height = size.height.rounded(.up)  // a fraction short would make it scroll
         guard size.height > 0, abs(size.height - popover.contentSize.height) > 0.5 || abs(size.width - popover.contentSize.width) > 0.5 else { return }
         popover.contentSize = size
     }

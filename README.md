@@ -45,7 +45,7 @@ If the battery icon does not appear, your menu bar is full or a menu bar manager
 ## What it shows
 
 - **Menu bar**: battery level, charging state and, optionally, live watts (charger input when plugged in, battery discharge otherwise).
-- **Panel** (click the icon): an energy flow diagram from charger and battery to the Mac; memory used, pressure and swap; apps using significant energy; when memory runs short, idle apps holding 1 GB or more; a 10-minute power chart; charger and battery readings. Choose, add and drag these widgets into order with the button at the bottom; the chart and the readings start hidden.
+- **Panel** (click the icon): an energy flow diagram from charger and battery to the Mac; memory used, pressure and swap; apps using significant energy; when memory runs short, idle apps holding 1 GB or more; power by part (chip, display, USB); how much the battery lost during the last sleep; apps preventing sleep; energy used today against your usual; a 10-minute power chart; charger and battery readings. Choose, add and drag these widgets into order with the button at the bottom; energy flow, memory and energy use show by default.
 - **Window** (Open Dashboard): four pages.
   - *Overview*: charge, energy flow, energy-hungry apps, memory with idle apps worth quitting, today's usage.
   - *Apps*: a sortable table of energy, CPU and memory per app or per process. Quit or force quit an app, end its busiest process, or spot apps that are not responding.

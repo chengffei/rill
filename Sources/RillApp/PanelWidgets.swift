@@ -5,8 +5,12 @@ extension PanelWidget {
     var title: String {
         switch self {
         case .flow: return L("能量流", "Energy Flow")
+        case .breakdown: return L("功率构成", "Power Breakdown")
         case .memory: return L("内存", "Memory")
         case .energy: return L("耗电", "Energy")
+        case .sleep: return L("睡眠掉电", "Sleep Drain")
+        case .blockers: return L("阻止睡眠", "Preventing Sleep")
+        case .today: return L("今日用电", "Energy Today")
         case .chart: return L("近 10 分钟", "Last 10 Minutes")
         case .battery: return L("电池与充电器", "Battery & Charger")
         }
@@ -15,8 +19,12 @@ extension PanelWidget {
     var symbol: String {
         switch self {
         case .flow: return "arrow.triangle.branch"
+        case .breakdown: return "chart.bar.xaxis"
         case .memory: return "memorychip"
         case .energy: return "bolt"
+        case .sleep: return "moon.zzz"
+        case .blockers: return "cup.and.saucer"
+        case .today: return "calendar"
         case .chart: return "chart.xyaxis.line"
         case .battery: return "bolt.batteryblock"
         }

@@ -12,12 +12,12 @@ final class PanelLayoutTests: XCTestCase {
 
     func testAddAndRemove() {
         var l = PanelLayout.standard
-        XCTAssertEqual(l.hidden, [.chart, .battery])
+        XCTAssertEqual(l.hidden, [.breakdown, .sleep, .blockers, .today, .chart, .battery])
         l.remove(.memory)
         l.add(.battery)
         l.add(.battery)
         XCTAssertEqual(l.shown, [.flow, .energy, .battery])
-        XCTAssertEqual(l.hidden, [.memory, .chart])
+        XCTAssertEqual(l.hidden, [.breakdown, .memory, .sleep, .blockers, .today, .chart])
         XCTAssertEqual(PanelLayout(stored: l.stored), l)
     }
 

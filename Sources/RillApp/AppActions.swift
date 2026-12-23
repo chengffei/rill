@@ -117,6 +117,24 @@ enum AppActions {
         menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
     }
 
+    /// The menu for an app that keeps the Mac awake. A tool such as
+    /// `caffeinate` comes first: ending it is the fix, not quitting the
+    /// terminal it runs in.
+    static func showMenu(for blocker: SleepBlocker) {
+        let app = AppUsage(key: blocker.key, responsiblePID: blocker.responsiblePID, watts: 0)
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        if let tool = blocker.tool, ProcessGuard.canTerminate(path: ProcessEnergyReader.path(tool.pid), pid: tool.pid) {
+            menu.addItem(action(L("结束「%@」…", "End “%@”…", "\(tool.name)")) { endProcess(pid: tool.pid, name: tool.name) })
+        }
+        if canQuit(app) {
+            menu.addItem(action(L("退出 %@…", "Quit %@…", "\(AppIdentity.info(for: app).name)")) { confirmQuit(app) })
+        } else {
+            menu.addItem(disabled(L("系统组件或 Rill 自身，不提供退出", "Part of macOS or Rill itself, can't be quit here")))
+        }
+        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+    }
+
     /// Alert with the default action, Cancel, and the forceful action on the
     /// leading side, as in Activity Monitor.
     private static func ask(_ title: String, _ detail: String, primary: String, force: String, then run: @escaping (_ force: Bool) -> Void) {
