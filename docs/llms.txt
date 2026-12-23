@@ -4,6 +4,8 @@
 
 - It lists apps using significant energy (CPU energy per app, grouped by responsible app as in Activity Monitor), flags apps that are not responding, and can quit them after confirmation.
 - It shows memory used, memory pressure and swap. When memory is short (pressure above normal, or swap at least a quarter of RAM), it lists Dock apps using 1 GB or more that have not been frontmost for 30 minutes.
+- The panel is made of nine widgets the user can add, remove and drag into order: energy flow, power breakdown (chip, display, USB, other), memory, energy, sleep drain, preventing sleep, energy today, last 10 minutes, battery and charger.
+- Sleep drain shows how much charge the last sleep on battery cost and the hourly rate; Preventing Sleep lists the apps holding the Mac or its display awake and can quit them.
 - History: power, charge, battery temperature and energy used per period, from 1 hour to 7 days; kept on the Mac for 30 days.
 - Battery and charger: health, cycle count, capacity, charger rating, negotiated voltage and current, supported USB-C PD levels.
 - No special permissions. It goes online only when the user chooses Check for Updates. It does not limit charging.

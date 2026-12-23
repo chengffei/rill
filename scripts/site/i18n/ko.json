@@ -59,5 +59,11 @@
  "Does Rill send any data?": "Rill이 데이터를 전송하나요?",
  "No. History stays on your Mac for 30 days. Rill goes online only when you choose Check for Updates.": "아니요. 기록은 사용자의 Mac에만 30일간 보관됩니다. Rill은 업데이트 확인을 선택할 때만 인터넷에 연결합니다.",
  "Rill is open source under the GPL-3.0, in eight languages": "Rill은 GPL-3.0 오픈 소스이며 8개 언어를 지원합니다",
- "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "제작 <a href=\"https://github.com/chengffei\">Felix Atelier</a> · 버전 {{VERSION}} · 최종 업데이트 <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>"
+ "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "제작 <a href=\"https://github.com/chengffei\">Felix Atelier</a> · 버전 {{VERSION}} · 최종 업데이트 <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>",
+ "The panel, your way": "내 방식대로 꾸미는 패널",
+ "Nine widgets. Add the ones you want and drag them into order.": "아홉 가지 위젯 중 원하는 것을 추가하고 드래그해 순서를 바꾸세요.",
+ "Every watt, by part": "와트 하나하나의 행방",
+ "Chip, display and USB, each in watts. Dim the display and watch it drop.": "칩, 화면, USB를 각각 와트로 표시합니다. 화면을 어둡게 하면 바로 줄어듭니다.",
+ "What sleep cost you": "잠자는 동안 줄어든 배터리",
+ "How much the battery lost while asleep, per hour, and which apps prevent sleep.": "잠자기 중 소모량과 시간당 소모량, 잠자기를 방지하는 앱을 보여줍니다."
 }

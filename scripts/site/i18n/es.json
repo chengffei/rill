@@ -59,5 +59,11 @@
  "Does Rill send any data?": "¿Rill envía datos?",
  "No. History stays on your Mac for 30 days. Rill goes online only when you choose Check for Updates.": "No. El historial se queda en tu Mac durante 30 días. Rill solo se conecta a internet cuando eliges Buscar actualizaciones.",
  "Rill is open source under the GPL-3.0, in eight languages": "Rill es de código abierto bajo GPL-3.0, en ocho idiomas",
- "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "Creado por <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Versión {{VERSION}} · Última actualización: <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>"
+ "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time datetime=\"{{UPDATED}}\">{{UPDATED_EN}}</time>": "Creado por <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Versión {{VERSION}} · Última actualización: <time datetime=\"{{UPDATED}}\">{{UPDATED_L}}</time>",
+ "The panel, your way": "El panel, a tu manera",
+ "Nine widgets. Add the ones you want and drag them into order.": "Nueve widgets. Añade los que quieras y arrástralos para ordenarlos.",
+ "Every watt, by part": "Cada vatio, por componente",
+ "Chip, display and USB, each in watts. Dim the display and watch it drop.": "Chip, pantalla y USB, cada uno en vatios. Baja el brillo y mira cómo desciende.",
+ "What sleep cost you": "Lo que cuesta el reposo",
+ "How much the battery lost while asleep, per hour, and which apps prevent sleep.": "Cuánta batería se perdió en reposo, cuánta por hora y qué apps impiden el reposo."
 }
