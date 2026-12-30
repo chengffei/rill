@@ -385,9 +385,25 @@ extension AppDelegate: NSPopoverDelegate {
 extension AppDelegate: NSWindowDelegate {
     func windowWillClose(_ notification: Notification) {
         let closing = notification.object as? NSWindow
-        if closing === dashboard { model.dashboardVisible = false }
+        if closing === dashboard {
+            model.dashboardVisible = false
+            releaseDashboard()
+        }
         let othersOpen = [dashboard, settingsWindow].contains { $0 != nil && $0 !== closing && $0!.isVisible }
         if !othersOpen { showInDock(false) }
+    }
+
+    /// A closed Dashboard is dropped, not hidden: its pages (the Apps table
+    /// above all) held about half of Rill's heap. Reopening builds a new one;
+    /// the frame and the last page are stored. Done after the close finishes.
+    private func releaseDashboard() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let w = self.dashboard, !w.isVisible else { return }
+            w.delegate = nil
+            w.setFrameAutosaveName("")  // free the name for the next window
+            w.contentViewController = nil
+            self.dashboard = nil
+        }
     }
 
     /// Covered by other windows, on another Space or minimized, the Dashboard
