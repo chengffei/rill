@@ -21,12 +21,16 @@ final class SystemLoadTests: XCTestCase {
         XCTAssertNil(CPUTicks.share(from: a, to: a))
     }
 
-    func testLiveReadingIsSane() {
+    func testLiveReadingIsSane() throws {
         let r = SystemLoadReader()
         XCTAssertNil(r.read().cpuTotal, "first reading has no interval")
-        usleep(200_000)
-        let s = r.read()
-        let cpu = try! XCTUnwrap(s.cpuTotal)
+        // The kernel refreshes the counters only now and then, so two readings close together can be equal.
+        var s = r.read()
+        for _ in 0..<50 where s.cpuTotal == nil {
+            usleep(100_000)
+            s = r.read()
+        }
+        let cpu = try XCTUnwrap(s.cpuTotal)
         XCTAssert((0...100).contains(cpu))
         XCTAssertEqual(s.loadAverage.count, 3)
         XCTAssertGreaterThan(s.memoryUsed, 0)
