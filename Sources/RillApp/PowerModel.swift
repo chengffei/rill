@@ -11,6 +11,8 @@ import RillCore
 /// change published to them re-ran layout every two seconds: 2.4 % of a core
 /// hidden, against 0.65 % with nothing ever opened (2026-11-22). Per-app
 /// energy is read every 4 s while something shows it and every 20 s otherwise.
+/// With the display asleep or the screen locked nothing counts as showing,
+/// and power is sampled every ten seconds.
 @Observable @MainActor
 final class PowerModel {
     private(set) var snapshot: PowerSnapshot?
@@ -77,13 +79,18 @@ final class PowerModel {
     /// Set by the app delegate while the popover or the Dashboard is on screen.
     @ObservationIgnored var popoverVisible = false { didSet { visibilityChanged() } }
     @ObservationIgnored var dashboardVisible = false { didSet { visibilityChanged() } }
-    var isVisible: Bool { popoverVisible || dashboardVisible }
+    var isVisible: Bool { !screenOff && (popoverVisible || dashboardVisible) }
+    /// The display is asleep or the screen is locked: nobody can see Rill.
+    @ObservationIgnored private var screenOff = false
+    @ObservationIgnored private var interval: TimeInterval = 2
     /// Called after every sample with the latest reading, shown or not.
     @ObservationIgnored var onUpdate: ((PowerSnapshot?) -> Void)?
 
     /// Seconds between per-app energy readings while something shows them, and while nothing does.
     static let energyIntervalShown: TimeInterval = 4
     static let energyIntervalHidden: TimeInterval = 20
+    /// Seconds between samples with the screen off; six still make up a minute record.
+    static let screenOffInterval: TimeInterval = 10
 
     /// A day more than the History page's longest range, so "today against
     /// the last seven days" has seven whole days to look back on.
@@ -97,16 +104,77 @@ final class PowerModel {
         lastSleep = store.loadSleep() ?? SleepRecord.latest(in: savedMinutes)
         watchApps()
         watchSleep()
+        watchScreen()
+        self.interval = interval
         sample()
-        timer = Timer.scheduledTimer(withTimeInterval: interval, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated { self?.sample() }
+        schedule()
+    }
+
+    /// Seconds to the next sample at the current pace.
+    private var spacing: TimeInterval { screenOff ? Self.screenOffInterval : interval }
+
+    /// Common modes, so an open menu or alert doesn't stop the menu bar
+    /// reading and the minute records.
+    private func schedule() {
+        timer?.invalidate()
+        let t = Timer(timeInterval: spacing, repeats: true) { [weak self] _ in
+            MainActor.assumeIsolated { self?.tick() }
         }
-        timer?.tolerance = 0.5
+        t.tolerance = 0.5
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
+    }
+
+    private func tick() {
+        // Checked again at every slow sample, in case the notification that
+        // the screen is back never came.
+        if screenOff, !Self.isScreenOff() { setScreenOff(false) } else { sample() }
+    }
+
+    private func setScreenOff(_ off: Bool) {
+        guard off != screenOff else { return }
+        screenOff = off
+        schedule()
+        guard !off else { return }
+        sample()
+        visibilityChanged()
+    }
+
+    private func watchScreen() {
+        let workspace = NSWorkspace.shared.notificationCenter
+        // Not documented, but what menu bar apps rely on for the lock screen.
+        let system = DistributedNotificationCenter.default()
+        let watch: (NotificationCenter, Notification.Name, @escaping @MainActor () -> Bool) -> NSObjectProtocol = { [weak self] center, name, off in
+            center.addObserver(forName: name, object: nil, queue: .main) { _ in
+                MainActor.assumeIsolated { self?.setScreenOff(off()) }
+            }
+        }
+        // The display can wake to a screen that is still locked.
+        workspaceObservers += [
+            watch(workspace, NSWorkspace.screensDidSleepNotification) { true },
+            watch(workspace, NSWorkspace.screensDidWakeNotification) { Self.isLocked() },
+            watch(system, Notification.Name("com.apple.screenIsLocked")) { true },
+            watch(system, Notification.Name("com.apple.screenIsUnlocked")) { !Self.isDisplayOn() },
+        ]
+    }
+
+    private static func isScreenOff() -> Bool { !isDisplayOn() || isLocked() }
+
+    private static func isLocked() -> Bool {
+        (CGSessionCopyCurrentDictionary() as? [String: Any])?["CGSSessionScreenIsLocked"] as? Bool == true
+    }
+
+    private static func isDisplayOn() -> Bool {
+        NSScreen.screens.contains { screen in
+            let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber
+            return id.map { CGDisplayIsAsleep($0.uint32Value) == 0 } ?? false
+        }
     }
 
     private func sample() {
         let now = Date()
-        if registry == nil || now.timeIntervalSince(registryDate) >= 10 {
+        // Also the pace for looking again on a Mac without a battery.
+        if now.timeIntervalSince(registryDate) >= 10 {
             registry = BatteryReader.read(date: now)
             registryDate = now
         }
@@ -126,7 +194,7 @@ final class PowerModel {
         }
         if let s {
             latestHistory.append(s)
-            if let done = aggregator.add(s) {
+            if let done = aggregator.add(s, spacing: spacing) {
                 store.append(done)
                 savedMinutes.append(done)
                 let cutoff = now.addingTimeInterval(-Self.minutesKept)
@@ -137,7 +205,8 @@ final class PowerModel {
             }
         }
         followSleep(at: now)
-        if isVisible { publish() }
+        // Views stay as they are under an open menu, alert or drag, as before.
+        if isVisible, RunLoop.main.currentMode == .default { publish() }
         onUpdate?(s)
     }
 
@@ -185,11 +254,7 @@ final class PowerModel {
     /// A display that is on tells a real wake from the Mac waking itself.
     private func followSleep(at now: Date) {
         guard sleepTracker.isAsleep, let level = sensors?.level() else { return }
-        let displayOn = NSScreen.screens.contains { screen in
-            let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber
-            return id.map { CGDisplayIsAsleep($0.uint32Value) == 0 } ?? false
-        }
-        if let s = sleepTracker.sample(at: now, level: level, plugged: latest?.externalConnected ?? false, displayOn: displayOn) {
+        if let s = sleepTracker.sample(at: now, level: level, plugged: latest?.externalConnected ?? false, displayOn: Self.isDisplayOn()) {
             store.saveSleep(s)
             lastSleep = s
         }
@@ -243,6 +308,8 @@ final class PowerModel {
     /// On opening, the views get everything current at once; the energy
     /// reading is refreshed too when the slower hidden cadence left it stale.
     private func visibilityChanged() {
+        // Something opened: don't wait for the next slow sample to notice the screen is back.
+        if screenOff, popoverVisible || dashboardVisible, !Self.isScreenOff() { return setScreenOff(false) }
         guard isVisible else { return }
         let now = Date()
         if now.timeIntervalSince(lastEnergyRead) >= Self.energyIntervalShown - 1 {
@@ -301,6 +368,7 @@ final class PowerModel {
             let everything = stuck + all.filter { !stuckKeys.contains($0.key) }
             if everything != allApps { allApps = everything }
         }
+        AppIdentity.keepOnly(Set(all.map(\.key)).union(stuckKeys).union(sleepBlockers.map(\.key)))
     }
 
     private func markHung(_ u: AppUsage) -> AppUsage {

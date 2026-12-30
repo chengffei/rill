@@ -26,6 +26,34 @@ final class HistoryTests: XCTestCase {
         XCTAssertEqual(partial.seconds, 4, accuracy: 0.001)
     }
 
+    /// Ten-second samples (screen off) still make whole minutes.
+    func testAggregatorAtSlowPace() {
+        var a = MinuteAggregator(interval: 2)
+        var finished: [MinuteRecord] = []
+        for t in stride(from: 603.0, to: 800, by: 10) {
+            if let r = a.add(snap(t, system: 20), spacing: 10) { finished.append(r) }
+        }
+        XCTAssertEqual(finished.map(\.seconds), [60, 60, 60])
+        XCTAssertEqual(finished.map(\.system), [20, 20, 20])
+    }
+
+    /// 40 s at 10 W read every ten seconds, then 20 s at 40 W read every two.
+    func testAggregatorWeighsMixedPaces() throws {
+        var a = MinuteAggregator(interval: 2)
+        for t in stride(from: 600.0, to: 640, by: 10) { _ = a.add(snap(t, system: 10), spacing: 10) }
+        for t in stride(from: 640.0, to: 660, by: 2) { _ = a.add(snap(t, system: 40)) }
+        let r = try XCTUnwrap(a.add(snap(660, system: 0)))
+        XCTAssertEqual(r.system, 20, accuracy: 0.001)
+        XCTAssertEqual(r.seconds, 60, accuracy: 0.001)
+    }
+
+    func testHistoryAverageWeighsMixedPaces() throws {
+        var h = PowerHistory(window: 600)
+        for t in stride(from: 0.0, to: 40, by: 10) { h.append(snap(t, system: 10)) }
+        for t in stride(from: 40.0, to: 60, by: 2) { h.append(snap(t, system: 40)) }
+        XCTAssertEqual(try XCTUnwrap(h.averageSystemWatts), 20, accuracy: 0.001)
+    }
+
     func testEnergyWeightsBySeconds() {
         let t = Date(timeIntervalSinceReferenceDate: 0)
         let records = [

@@ -24,11 +24,12 @@ public struct MinuteRecord: Codable, Equatable, Sendable {
     }
 }
 
-/// Folds two-second snapshots into minute averages.
+/// Folds snapshots into minute averages. Each counts for the time until the
+/// next one is due, so readings taken at a slower pace weigh more.
 public struct MinuteAggregator: Sendable {
     private var minute: Date?
-    private var count = 0
-    private var input = 0.0, system = 0.0, battery = 0.0, temp = 0.0, tempCount = 0
+    private var weight = 0.0, lastSpacing = 0.0
+    private var input = 0.0, system = 0.0, battery = 0.0, temp = 0.0, tempWeight = 0.0
     private var percent = 0
     private var first: Date?, last: Date?
     public let interval: TimeInterval
@@ -38,8 +39,10 @@ public struct MinuteAggregator: Sendable {
     }
 
     /// Adds a sample; returns the finished previous minute when this sample
-    /// starts a new one.
-    public mutating func add(_ s: PowerSnapshot) -> MinuteRecord? {
+    /// starts a new one. `spacing` is the seconds to the next sample when it
+    /// isn't the usual `interval`.
+    public mutating func add(_ s: PowerSnapshot, spacing: TimeInterval? = nil) -> MinuteRecord? {
+        let w = spacing ?? interval
         let m = Self.minuteStart(s.date)
         var finished: MinuteRecord?
         if let current = minute, current != m {
@@ -47,11 +50,12 @@ public struct MinuteAggregator: Sendable {
             reset()
         }
         minute = m
-        count += 1
-        input += s.inputWatts
-        system += s.systemWatts
-        battery += s.batteryWatts
-        if let t = s.temperature { temp += t; tempCount += 1 }
+        weight += w
+        lastSpacing = w
+        input += s.inputWatts * w
+        system += s.systemWatts * w
+        battery += s.batteryWatts * w
+        if let t = s.temperature { temp += t * w; tempWeight += w }
         percent = s.percent
         if first == nil { first = s.date }
         last = s.date
@@ -62,16 +66,15 @@ public struct MinuteAggregator: Sendable {
     public func partial() -> MinuteRecord? { record() }
 
     private func record() -> MinuteRecord? {
-        guard let minute, count > 0, let first, let last else { return nil }
-        let n = Double(count)
+        guard let minute, weight > 0, let first, let last else { return nil }
         // Each sample stands for one interval; never more than the minute.
-        let covered = min(60, max(last.timeIntervalSince(first) + interval, interval))
-        return MinuteRecord(t: minute, input: input / n, system: system / n, battery: battery / n,
-                            temp: tempCount > 0 ? temp / Double(tempCount) : nil, percent: percent, seconds: covered)
+        let covered = min(60, max(last.timeIntervalSince(first) + lastSpacing, lastSpacing))
+        return MinuteRecord(t: minute, input: input / weight, system: system / weight, battery: battery / weight,
+                            temp: tempWeight > 0 ? temp / tempWeight : nil, percent: percent, seconds: covered)
     }
 
     private mutating func reset() {
-        count = 0; input = 0; system = 0; battery = 0; temp = 0; tempCount = 0; first = nil; last = nil
+        weight = 0; input = 0; system = 0; battery = 0; temp = 0; tempWeight = 0; first = nil; last = nil
     }
 
     static func minuteStart(_ d: Date) -> Date {

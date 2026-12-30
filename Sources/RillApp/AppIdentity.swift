@@ -11,6 +11,12 @@ enum AppIdentity {
 
     private static var cache: [String: Info] = [:]
 
+    /// Forgets apps that are gone, or the cache gains an icon for every
+    /// executable and pid ever listed.
+    static func keepOnly(_ keys: Set<String>) {
+        if cache.contains(where: { !keys.contains($0.key) }) { cache = cache.filter { keys.contains($0.key) } }
+    }
+
     static func info(for usage: AppUsage) -> Info {
         if let hit = cache[usage.key] { return hit }
         let info: Info

@@ -272,11 +272,13 @@ struct AppsPage: View {
             AppContextMenu(app: app)
         } else if let (app, p) = process(id) {
             if ProcessGuard.canTerminate(path: ProcessEnergyReader.path(p.pid), pid: p.pid) {
-                Button(L("结束「%@」…", "End “%@”…", "\(p.name)")) { AppActions.endProcess(pid: p.pid, name: p.name) }
+                let target = ProcessIdentity(pid: p.pid)
+                Button(L("结束「%@」…", "End “%@”…", "\(p.name)")) { AppActions.endProcess(pid: p.pid, name: p.name, target: target) }
             }
             if p.pid != app.responsiblePID, AppActions.canQuit(app) {
                 let name = AppIdentity.info(for: app).name
-                Button(L("退出 %@…", "Quit %@…", "\(name)")) { AppActions.confirmQuit(app) }
+                let target = ProcessIdentity(pid: app.responsiblePID)
+                Button(L("退出 %@…", "Quit %@…", "\(name)")) { AppActions.confirmQuit(app, target: target) }
             }
             Divider()
             Button(L("打开活动监视器", "Open Activity Monitor")) { AppActions.openActivityMonitor() }
@@ -413,10 +415,12 @@ struct AppContextMenu: View {
     var body: some View {
         let info = AppIdentity.info(for: app)
         if AppActions.canQuit(app) {
-            Button(L("退出 %@…", "Quit %@…", "\(info.name)")) { AppActions.confirmQuit(app) }
+            let target = ProcessIdentity(pid: app.responsiblePID)
+            Button(L("退出 %@…", "Quit %@…", "\(info.name)")) { AppActions.confirmQuit(app, target: target) }
         }
         if let top = AppActions.busiestOtherProcess(app) {
-            Button(L("结束「%@」…", "End “%@”…", "\(top.name)")) { AppActions.endProcess(pid: top.pid, name: top.name) }
+            let target = ProcessIdentity(pid: top.pid)
+            Button(L("结束「%@」…", "End “%@”…", "\(top.name)")) { AppActions.endProcess(pid: top.pid, name: top.name, target: target) }
         }
         Divider()
         Button(L("打开活动监视器", "Open Activity Monitor")) { AppActions.openActivityMonitor() }

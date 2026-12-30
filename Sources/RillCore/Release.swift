@@ -21,14 +21,20 @@ public enum Release {
         guard parts.count >= 2, parts[parts.count - 2] == "tag" else { return nil }
         let tag = parts[parts.count - 1]
         let version = tag.hasPrefix("v") ? String(tag.dropFirst()) : tag
-        return version.first?.isNumber == true ? version : nil
+        return isVersion(version) ? version : nil
+    }
+
+    /// Digits and dots only ("0.7.0"): the string is shown and goes into the
+    /// address of the page to open, so nothing else from the network passes.
+    static func isVersion(_ s: String) -> Bool {
+        s.range(of: #"\A[0-9]+(\.[0-9]+){1,3}\z"#, options: .regularExpression) != nil
     }
 
     /// Reads `{"version": "0.7.0", …}` from jsDelivr's resolver.
     public static func version(fromJSDelivr data: Data) -> String? {
         struct Payload: Decodable { let version: String? }
         guard let version = (try? JSONDecoder().decode(Payload.self, from: data))?.version,
-              version.first?.isNumber == true else { return nil }
+              isVersion(version) else { return nil }
         return version
     }
 

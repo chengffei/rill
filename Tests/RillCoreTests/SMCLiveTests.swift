@@ -9,6 +9,15 @@ final class SMCLiveTests: XCTestCase {
         XCTAssertEqual(SMC.decode(.init(type: "flt ", bytes: [0, 0, 4, 66])), 33)
     }
 
+    /// A key the SMC doesn't have is remembered; one it has is not affected.
+    func testMissingKeyIsRemembered() throws {
+        guard let smc = SMC(), smc.double("B0AV") != nil else { throw XCTSkip("no SMC or battery") }
+        XCTAssertNil(smc.raw("ZZZZ"))
+        XCTAssertEqual(smc.missing, ["ZZZZ"])
+        XCTAssertNil(smc.raw("ZZZZ"))
+        XCTAssertNotNil(smc.double("B0AV"))
+    }
+
     /// The SMC battery voltage must match the registry's within 0.2 V.
     func testSMCAgreesWithRegistry() throws {
         guard let smc = SMC(), let reg = BatteryReader.read(),

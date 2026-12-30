@@ -22,16 +22,23 @@ public final class SMC {
     /// Type and size per key, looked up once: with them a read is one round
     /// trip to the SMC instead of two.
     private var info: [String: (type: String, size: UInt32)] = [:]
+    /// Keys this Mac's SMC says it doesn't have; not asked about again.
+    private(set) var missing: Set<String> = []
 
     public func raw(_ key: String) -> Value? {
-        guard key.utf8.count == 4 else { return nil }
+        guard key.utf8.count == 4, !missing.contains(key) else { return nil }
         let meta: (type: String, size: UInt32)
         if let cached = info[key] {
             meta = cached
         } else {
             var type = [CChar](repeating: 0, count: 5)
             var size: UInt32 = 0
-            guard key.withCString({ smc_key_info(conn, $0, &type, &size) }) == 0 else { return nil }
+            let err = key.withCString { smc_key_info(conn, $0, &type, &size) }
+            guard err == 0 else {
+                // Any other error may pass, so only a definite "no such key" is kept.
+                if err == SMC_KEY_NOT_FOUND { missing.insert(key) }
+                return nil
+            }
             meta = (String(cString: type), size)
             info[key] = meta
         }

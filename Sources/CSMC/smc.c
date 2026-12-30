@@ -28,7 +28,8 @@ static void unfourcc(uint32_t v, char out[5]) {
 static int call(io_connect_t conn, SMCParam *in, SMCParam *out) {
     size_t outSize = sizeof(SMCParam);
     kern_return_t kr = IOConnectCallStructMethod(conn, kHandleYPCEvent, in, sizeof(SMCParam), out, &outSize);
-    return (kr == KERN_SUCCESS && out->result == 0) ? 0 : -1;
+    if (kr != KERN_SUCCESS) return -1;
+    return out->result;  // 0, or the SMC's own error such as SMC_KEY_NOT_FOUND
 }
 
 io_connect_t smc_open(void) {
@@ -47,7 +48,8 @@ int smc_key_info(io_connect_t conn, const char key[4], char type[5], uint32_t *s
     memset(&in, 0, sizeof in); memset(&out, 0, sizeof out);
     in.key = fourcc(key);
     in.data8 = kReadKeyInfo;
-    if (call(conn, &in, &out) != 0) return -1;
+    int err = call(conn, &in, &out);
+    if (err != 0) return err;
     if (out.keyInfo.dataSize == 0 || out.keyInfo.dataSize > 32) return -1;
     unfourcc(out.keyInfo.dataType, type);
     *size = out.keyInfo.dataSize;

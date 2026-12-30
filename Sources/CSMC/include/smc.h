@@ -13,6 +13,8 @@ int smc_read(io_connect_t conn, const char key[4], char type[5], uint8_t bytes[3
 
 /// The two halves of smc_read, so a caller that polls the same keys can look
 /// up type and size once and spend one round trip per read afterwards.
+/// Return 0, the SMC's own error code, or -1 when the call itself failed.
+#define SMC_KEY_NOT_FOUND 0x84
 int smc_key_info(io_connect_t conn, const char key[4], char type[5], uint32_t *size);
 int smc_read_bytes(io_connect_t conn, const char key[4], uint32_t size, uint8_t bytes[32]);
 

@@ -17,10 +17,18 @@ public struct PowerHistory: Sendable {
         }
     }
 
-    /// Mean system draw over the window, nil when empty.
+    /// Mean system draw over the window, nil when empty. Each reading counts
+    /// for the time to the next one: they are further apart while the screen
+    /// is off. Ten seconds at most, so time asleep doesn't count.
     public var averageSystemWatts: Double? {
         guard !samples.isEmpty else { return nil }
-        return samples.map(\.systemWatts).reduce(0, +) / Double(samples.count)
+        var sum = 0.0, total = 0.0, weight = 1.0
+        for (i, s) in samples.enumerated() {
+            if i + 1 < samples.count { weight = min(max(samples[i + 1].date.timeIntervalSince(s.date), 0.1), 10) }
+            sum += s.systemWatts * weight
+            total += weight
+        }
+        return sum / total
     }
 
     public var peakSystemWatts: Double? {
